@@ -8,7 +8,7 @@ I previously worked on tokenized vouchers as a product manager. This starter pro
 `src/devnet-voucher-memo.js`:
 1. Connects to Solana devnet
 2. Loads or creates a local devnet wallet
-3. Requests a devnet airdrop if the balance is low
+3. Checks the balance and, if it is too low, prints faucet instructions (the public RPC airdrop is closed)
 4. Records a `VOUCHER_ISSUED` event on-chain using the Memo program
 5. Prints the transaction signature and Solana Explorer link
 
@@ -17,7 +17,7 @@ I previously worked on tokenized vouchers as a product manager. This starter pro
 npm install
 node src/devnet-voucher-memo.js
 ```
-If the devnet airdrop is rate-limited, fund the printed wallet address from a devnet faucet and run it again.
+First run creates a wallet and prints its address. Fund that address with free devnet SOL from https://faucet.solana.com (select Devnet), wait ~30 seconds, then run the script again to record the voucher event.
 
 ## What I learned
 - A wallet is a keypair; the public key is the address, the secret key signs transactions

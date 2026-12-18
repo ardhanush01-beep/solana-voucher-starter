@@ -38,15 +38,13 @@ async function main() {
   console.log("Balance (SOL):", balance / LAMPORTS_PER_SOL);
 
   if (balance < 0.05 * LAMPORTS_PER_SOL) {
-    console.log("Requesting a devnet airdrop...");
-    const signature = await connection.requestAirdrop(
-      wallet.publicKey,
-      1 * LAMPORTS_PER_SOL
-    );
-    const latest = await connection.getLatestBlockhash();
-    await connection.confirmTransaction({ signature, ...latest }, "confirmed");
-    balance = await connection.getBalance(wallet.publicKey);
-    console.log("Balance after airdrop (SOL):", balance / LAMPORTS_PER_SOL);
+    console.log("Balance is too low to pay the transaction fee.");
+    console.log("Get free devnet SOL first:");
+    console.log("1. Open https://faucet.solana.com and select Devnet.");
+    console.log("2. Paste this wallet address:", wallet.publicKey.toBase58());
+    console.log("3. Request an airdrop, wait ~30 seconds, then run this script again.");
+    console.log("Note: the public RPC airdrop is closed, so this script does not request one directly.");
+    return;
   }
 
   const voucherEvent = {
